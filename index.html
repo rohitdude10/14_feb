@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFF8F0;
+            --deep-rose: #C41E3A;
+            --soft-pink: #FFB6C1;
+            --gold: #D4AF37;
+            --dark-rose: #8B0000;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #FFE4E1 50%, var(--soft-pink) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .question-container {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .question-container.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .finale-container {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s ease, transform 1s ease;
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .finale-container.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: var(--deep-rose);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(196, 30, 58, 0.2);
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            color: var(--dark-rose);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .heart-icon {
+            font-size: clamp(4rem, 15vw, 8rem);
+            display: block;
+            margin: 1rem auto;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(196, 30, 58, 0.3));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--deep-rose) 0%, var(--dark-rose) 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.5);
+        }
+
+        .btn-yes:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #888 0%, #666 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            z-index: 100;
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(135deg, #777 0%, #555 100%);
+        }
+
+        .click-counter {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            margin-top: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .click-counter.visible {
+            opacity: 1;
+        }
+
+        .yes-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-rose);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 230, 235, 0.95) 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.3);
+            margin-top: 1.5rem;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid var(--gold);
+            max-width: 90%;
+            display: inline-block;
+        }
+
+        .yes-message.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .yes-message .emoji {
+            font-size: 1.5rem;
+            display: inline-block;
+            animation: bounce 0.6s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .funny-message {
+            position: fixed;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--deep-rose);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+            z-index: 200;
+            opacity: 0;
+            transform: scale(0.8) translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            border: 2px solid var(--soft-pink);
+        }
+
+        .funny-message.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .funny-message::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid white;
+        }
+
+        .finale-message {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            color: var(--deep-rose);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .finale-heart {
+            font-size: clamp(6rem, 20vw, 10rem);
+            display: block;
+            animation: glowingHeart 2s ease-in-out infinite;
+        }
+
+        @keyframes glowingHeart {
+            0%, 100% { 
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(196, 30, 58, 0.5));
+            }
+            50% { 
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 40px rgba(196, 30, 58, 0.8));
+            }
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: floatUp 8s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Explosion particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            animation: explode 2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 1.5rem;
+            animation: sparkleAnim 1.5s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Progress indicator */
+        .progress-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .progress-heart {
+            font-size: 1.5rem;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+
+        .progress-heart.filled {
+            opacity: 1;
+            transform: scale(1.2);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .decoration:nth-child(1) { top: 5%; left: 5%; }
+        .decoration:nth-child(2) { top: 10%; right: 10%; }
+        .decoration:nth-child(3) { bottom: 15%; left: 8%; }
+        .decoration:nth-child(4) { bottom: 5%; right: 5%; }
+
+        @media (max-width: 480px) {
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .buttons-container {
+                gap: 0.8rem;
+            }
+        }
+
+        /* Finale photo styles */
+        .finale-photo-container {
+            display: none;
+            margin: 1rem auto 2rem auto;
+            position: relative;
+            width: clamp(180px, 60vw, 280px);
+            height: clamp(220px, 70vw, 340px);
+        }
+
+        .finale-photo-container.visible { display: block; }
+
+        .partner-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            border: 6px solid var(--gold);
+            box-shadow: 0 20px 50px rgba(196, 30, 58, 0.35);
+            animation: photoFloat 6s ease-in-out infinite, photoSway 10s ease-in-out infinite;
+            background: #fff;
+        }
+
+        .photo-frame-glow {
+            position: absolute;
+            inset: -10px;
+            border-radius: 30px;
+            filter: blur(10px);
+            background: radial-gradient(120px 80px at 30% 30%, rgba(255, 182, 193, 0.3), transparent),
+                        radial-gradient(120px 80px at 70% 70%, rgba(196, 30, 58, 0.25), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes photoFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes photoSway {
+            0%,100% { transform: rotate(0deg); }
+            25% { transform: rotate(0.6deg); }
+            75% { transform: rotate(-0.6deg); }
+        }
+
+        /* Hearts around photo */
+        .photo-heart {
+            position: fixed;
+            font-size: 1.4rem;
+            z-index: 1000;
+            opacity: 0;
+            animation: photoHeartRise 1.6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes photoHeartRise {
+            0%   { opacity: 1; transform: translateY(0) scale(0.9); }
+            100% { opacity: 0; transform: translateY(-50px) scale(1.2); }
+        }
+
+        /* Chase scene: child with love arrow running behind the queen */
+        .chase-scene {
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .chase-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .runner {
+            position: absolute;
+            left: -20vw;
+            bottom: 0;
+            animation: chaseMove 12s linear infinite;
+        }
+
+        .queen-run { animation-delay: 0s; }
+        .child-run { animation-delay: 0.8s; }
+
+        .character {
+            display: inline-block;
+            font-size: clamp(2rem, 6vw, 3rem);
+            width: clamp(2.8rem, 7.5vw, 3.8rem);
+            height: auto;
+            filter: drop-shadow(0 4px 10px rgba(196, 30, 58, 0.35));
+            animation: runBounce 0.8s ease-in-out infinite;
+        }
+
+        /* Emoji elements are styled via .character */
+
+        @keyframes chaseMove {
+            0%   { transform: translateX(-20vw); }
+            100% { transform: translateX(120vw); }
+        }
+
+        @keyframes runBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Child runner parts animation */
+        .child .leg,
+        .child .arm,
+        .child .torso,
+        .child .arrow {
+            transform-box: fill-box;
+            transform-origin: 50% 0%;
+        }
+
+        .child .torso { animation: torsoBob 0.5s ease-in-out infinite; }
+        .child .leg.left { animation: legRunLeft 0.5s ease-in-out infinite alternate; }
+        .child .leg.right { animation: legRunRight 0.5s ease-in-out infinite alternate; }
+        .child .arm.left { animation: armRunLeft 0.6s ease-in-out infinite alternate; }
+        .child .arm.right { animation: armRunRight 0.6s ease-in-out infinite alternate; }
+        .child .arrow { animation: arrowWobble 1.2s ease-in-out infinite; transform-origin: 10% 50%; }
+
+        @keyframes torsoBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        @keyframes legRunLeft {
+            0%   { transform: rotate(22deg); }
+            100% { transform: rotate(-35deg); }
+        }
+
+        @keyframes legRunRight {
+            0%   { transform: rotate(-18deg); }
+            100% { transform: rotate(28deg); }
+        }
+
+        @keyframes armRunLeft {
+            0%   { transform: rotate(12deg); }
+            100% { transform: rotate(-18deg); }
+        }
+
+        @keyframes armRunRight {
+            0%   { transform: rotate(-10deg); }
+            100% { transform: rotate(16deg); }
+        }
+
+        @keyframes arrowWobble {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(4deg); }
+        }
+
+        /* Hearts trail that floats up and fades */
+        .trail-heart {
+            position: fixed;
+            font-size: 1.2rem;
+            z-index: 3;
+            opacity: 0;
+            animation: trailFade 1.2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes trailFade {
+            0%   { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-40px) scale(0.7); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements -->
+    <span class="decoration">💐</span>
+    <span class="decoration">🌹</span>
+    <span class="decoration">💝</span>
+    <span class="decoration">✨</span>
+
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Funny message popup -->
+    <div class="funny-message" id="funnyMessage"></div>
+
+    <!-- Chase scene: child with love arrow running behind the queen -->
+    <div class="chase-scene" id="chaseScene">
+        <div class="chase-track">
+            <div class="runner queen-run"><span class="character queen" id="queenEmoji">👸</span></div>
+            <div class="runner child-run">
+                <svg id="childRunner" class="character child" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg" aria-label="Cupid child running">
+                    <!-- Head -->
+                    <circle cx="30" cy="16" r="7" fill="#FFD7C2" />
+                    <!-- Hair -->
+                    <path d="M24 14 C26 10, 34 10, 36 14 L36 12 C34 9, 26 9, 24 12 Z" fill="#6B3A1E" />
+                    <!-- Torso / Dress -->
+                    <g class="torso">
+                        <polygon points="30,24 44,56 16,56" fill="#C41E3A" />
+                        <polygon points="30,26 42,54 18,54" fill="#B51631" opacity="0.25" />
+                    </g>
+                    <!-- Arms -->
+                    <g class="arm left">
+                        <line x1="24" y1="28" x2="16" y2="36" stroke="#FFD7C2" stroke-width="3" stroke-linecap="round" />
+                    </g>
+                    <g class="arm right">
+                        <line x1="36" y1="28" x2="46" y2="36" stroke="#FFD7C2" stroke-width="3" stroke-linecap="round" />
+                    </g>
+                    <!-- Bow & heart arrow near right hand -->
+                    <g class="arrow" transform="translate(44,34)">
+                        <path d="M0 0 Q 6 -6, 12 0" stroke="#8B0000" stroke-width="2" fill="none" />
+                        <line x1="2" y1="0" x2="14" y2="0" stroke="#8B0000" stroke-width="2" />
+                        <path d="M14 0 C 17 -3, 20 -3, 22 0 C 20 3, 17 3, 14 0 Z" fill="#FF4D6D" />
+                    </g>
+                    <!-- Legs -->
+                    <g class="leg left">
+                        <line x1="26" y1="56" x2="22" y2="72" stroke="#8B0000" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="22" cy="72" r="2.2" fill="#8B0000" />
+                    </g>
+                    <g class="leg right">
+                        <line x1="34" y1="56" x2="38" y2="72" stroke="#8B0000" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="38" cy="72" r="2.2" fill="#8B0000" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Question Section -->
+        <div class="question-container" id="questionContainer">
+            <h1>Will You...</h1>
+            <span class="heart-icon" id="mainHeart">💖</span>
+            <p class="subtitle">Be My Valentine?</p>
+            
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">Yes!</button>
+                <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+            
+            <div class="progress-hearts" id="progressHearts">
+                <span class="progress-heart">💗</span>
+                <span class="progress-heart">💗</span>
+                <span class="progress-heart">💗</span>
+                <span class="progress-heart">💗</span>
+            </div>
+            
+            <p class="click-counter" id="clickCounter">Keep clicking Yes! 💕</p>
+            <div class="yes-message" id="yesMessage"></div>
+        </div>
+
+        <!-- Finale Section -->
+        <div class="finale-container" id="finaleContainer">
+            <span class="finale-heart">💖</span>
+            <div class="finale-photo-container" id="finalePhotoContainer">
+                <img id="partnerPhoto" class="partner-photo" alt="Your photo" src="./image.jpeg" />
+                <div class="photo-frame-glow"></div>
+            </div>
+            <p class="finale-message" id="finaleMessage">
+                <strong>[Your Name]</strong>, you've made me the luckiest person in the world!
+                <br><br>
+                Happy Valentine's Day! 💕
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const REQUIRED_CLICKS = 4;
+        const PARTNER_NAME = "My Love Ladoo"; // Change this to your partner's name!
+        const PARTNER_PHOTO_URL = "./image.jpeg"; // Set to your image path or URL. Or use ?photo=URL
+        
+        // Romantic & funny messages for Yes button clicks
+        const YES_MESSAGES = [
+            // Click 1
+            [
+                "Yay! I knew you'd say yes! 🥰",
+                "My heart just did a backflip! 💃",
+                "That's the spirit! Keep going! 😍",
+                "One click closer to forever! 💖"
+            ],
+            // Click 2
+            [
+                "Ooh, you really mean it! 🦋",
+                "My cheeks hurt from smiling! 😊",
+                "Two yeses? You're spoiling me! 💝",
+                "This is getting serious! 😏💕"
+            ],
+            // Click 3
+            [
+                "Almost there, my love! 🌹",
+                "Three times the charm! ✨",
+                "You're making me blush! 🙈💗",
+                "One more and I'm yours forever! 💍"
+            ],
+            // Click 4 (final) - not shown as finale triggers
+            [
+                "YES! YES! YES! 🎉💖",
+                "You've made me complete! 💕",
+                "Forever starts now! 💑",
+                "Best. Decision. Ever! 🥳"
+            ]
+        ];
+        
+        // Funny messages when trying to click No
+        const FUNNY_MESSAGES = [
+            "Nope! Try again! 😏",
+            "You can't escape love! 💕",
+            "Nice try! 😂",
+            "That button is scared of you!",
+            "Wrong answer, sweetie! 💖",
+            "The No button has left the chat 🏃‍♂️",
+            "Error 404: No not found! 🤭",
+            "Did you really think that would work?",
+            "Haha! Too slow! 😜",
+            "The button said: 'I don't think so!' ",
+            "Running away from bad decisions! 🏃",
+            "No means... just kidding, click Yes! 😉",
+            "This button has commitment issues!",
+            "Oops! It slipped away! 🙈",
+            "Catch me if you can! 💨",
+            "The universe wants you to say Yes! ✨",
+            "That's not the right choice anyway! 💗",
+            "Button.exe has stopped working 😂",
+            "Are you sure? Just say Yes! 🥺",
+            "Love conquers all... including this button!"
+        ];
+        
+        // State
+        let yesClicks = 0;
+        let lastMessageIndex = -1;
+        
+        // DOM Elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainHeart = document.getElementById('mainHeart');
+        const questionContainer = document.getElementById('questionContainer');
+        const finaleContainer = document.getElementById('finaleContainer');
+        const finaleMessage = document.getElementById('finaleMessage');
+        const finalePhotoContainer = document.getElementById('finalePhotoContainer');
+        const partnerPhoto = document.getElementById('partnerPhoto');
+        const clickCounter = document.getElementById('clickCounter');
+        const progressHearts = document.querySelectorAll('.progress-heart');
+        const floatingHeartsContainer = document.getElementById('floatingHearts');
+        const funnyMessageEl = document.getElementById('funnyMessage');
+        const yesMessageEl = document.getElementById('yesMessage');
+        const queenEmoji = document.getElementById('queenEmoji');
+        const childRunner = document.getElementById('childRunner');
+        const chaseScene = document.getElementById('chaseScene');
+        
+        let messageTimeout = null;
+        let yesMessageTimeout = null;
+        let chaseInterval = null;
+        let photoHeartInterval = null;
+
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        function resolvePartnerPhoto() {
+            const qp = getQueryParam('photo');
+            if (qp) return qp;
+            if (PARTNER_PHOTO_URL) return PARTNER_PHOTO_URL;
+            return null;
+        }
+
+        // Initialize floating hearts
+        function createFloatingHearts() {
+            const hearts = ['💕', '💗', '💖', '💓', '❤️', '🌹'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                floatingHeartsContainer.appendChild(heart);
+            }
+        }
+
+        // Move No button to random position
+        function moveNoButton() {
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            const padding = 20;
+            
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+            
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Show funny message
+            showFunnyMessage(randomX + btnWidth / 2, randomY);
+        }
+
+        // Show funny message near the button
+        function showFunnyMessage(x, y) {
+            // Clear any existing timeout
+            if (messageTimeout) {
+                clearTimeout(messageTimeout);
+            }
+            
+            // Get random message (avoid repeating the last one)
+            let messageIndex;
+            do {
+                messageIndex = Math.floor(Math.random() * FUNNY_MESSAGES.length);
+            } while (messageIndex === lastMessageIndex && FUNNY_MESSAGES.length > 1);
+            lastMessageIndex = messageIndex;
+            
+            const message = FUNNY_MESSAGES[messageIndex];
+            funnyMessageEl.textContent = message;
+            
+            // Position the message above where the button was
+            const messageWidth = 200; // Approximate width
+            let posX = Math.max(10, Math.min(x - messageWidth / 2, window.innerWidth - messageWidth - 10));
+            let posY = Math.max(60, y - 60);
+            
+            funnyMessageEl.style.left = posX + 'px';
+            funnyMessageEl.style.top = posY + 'px';
+            
+            // Show message
+            funnyMessageEl.classList.add('visible');
+            
+            // Hide after 1.5 seconds
+            messageTimeout = setTimeout(() => {
+                funnyMessageEl.classList.remove('visible');
+            }, 1500);
+        }
+
+        // Update heart animation speed
+        function updateHeartbeatSpeed() {
+            const speeds = ['1.5s', '1.2s', '0.9s', '0.6s'];
+            mainHeart.style.animationDuration = speeds[Math.min(yesClicks, speeds.length - 1)];
+        }
+
+        // Grow Yes button - more dramatic growth
+        function growYesButton() {
+            const scales = [1, 1.2, 1.45, 1.75, 2.1];
+            const scale = scales[Math.min(yesClicks, scales.length - 1)];
+            yesBtn.style.transform = `scale(${scale})`;
+            
+            // Add a little bounce effect
+            yesBtn.style.transition = 'transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        }
+
+        // Show romantic/funny message for Yes clicks
+        function showYesMessage() {
+            if (yesClicks > YES_MESSAGES.length) return;
+            
+            // Clear any existing timeout
+            if (yesMessageTimeout) {
+                clearTimeout(yesMessageTimeout);
+            }
+            
+            // Get messages for current click level
+            const messagesForClick = YES_MESSAGES[yesClicks - 1];
+            const randomMessage = messagesForClick[Math.floor(Math.random() * messagesForClick.length)];
+            
+            // Add bouncing emoji wrapper
+            const parts = randomMessage.split(/([\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]|[\u{1F600}-\u{1F64F}]|[\u{1F680}-\u{1F6FF}])/gu);
+            let formattedMessage = '';
+            parts.forEach(part => {
+                if (/[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]|[\u{1F600}-\u{1F64F}]|[\u{1F680}-\u{1F6FF}]/gu.test(part)) {
+                    formattedMessage += `<span class="emoji">${part}</span>`;
+                } else {
+                    formattedMessage += part;
+                }
+            });
+            
+            yesMessageEl.innerHTML = formattedMessage;
+            
+            // Show with animation
+            yesMessageEl.classList.remove('visible');
+            void yesMessageEl.offsetWidth; // Force reflow
+            yesMessageEl.classList.add('visible');
+            
+            // Keep visible longer for reading
+            yesMessageTimeout = setTimeout(() => {
+                yesMessageEl.classList.remove('visible');
+            }, 2500);
+        }
+
+        // Update progress hearts
+        function updateProgressHearts() {
+            progressHearts.forEach((heart, index) => {
+                if (index < yesClicks) {
+                    heart.classList.add('filled');
+                }
+            });
+        }
+
+        // Create explosion particles
+        function createExplosion() {
+            const particles = ['💖', '💕', '💗', '❤️', '✨', '💫', '⭐', '🌟', '💝', '🌹'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'particle';
+                particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                
+                // Random direction
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 100 + Math.random() * 300;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(particle);
+                
+                // Remove after animation
+                setTimeout(() => particle.remove(), 2000);
+            }
+        }
+
+        // Create sparkles
+        function createSparkles() {
+            const sparkles = ['✨', '💫', '⭐', '🌟'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('span');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+                    sparkle.style.top = Math.random() * window.innerHeight + 'px';
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1500);
+                }, i * 100);
+            }
+        }
+
+        // Spawn a heart near the photo
+        function spawnPhotoHeart() {
+            if (!finalePhotoContainer || finalePhotoContainer.style.display === 'none') return;
+            const rect = finalePhotoContainer.getBoundingClientRect();
+            const x = rect.left + (Math.random() * rect.width);
+            const y = rect.top + rect.height - 10;
+            const heart = document.createElement('span');
+            heart.className = 'photo-heart';
+            heart.textContent = Math.random() < 0.5 ? '💖' : '💗';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1600);
+        }
+
+        function startPhotoHearts() {
+            stopPhotoHearts();
+            photoHeartInterval = setInterval(spawnPhotoHeart, 450);
+        }
+
+        function stopPhotoHearts() {
+            if (photoHeartInterval) {
+                clearInterval(photoHeartInterval);
+                photoHeartInterval = null;
+            }
+        }
+
+        // Spawn a floating heart trail near a moving element
+        function spawnTrail(el, isChild = false) {
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const trail = document.createElement('span');
+            trail.className = 'trail-heart';
+            trail.textContent = isChild
+                ? (Math.random() < 0.5 ? '🏹' : '💘')
+                : (Math.random() < 0.5 ? '💖' : '💗');
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1200);
+        }
+
+        // Start trail spawning for the chase scene
+        function startChaseTrail() {
+            stopChaseTrail();
+            chaseInterval = setInterval(() => {
+                spawnTrail(queenEmoji, false);
+                spawnTrail(childRunner, true);
+            }, 300);
+        }
+
+        function stopChaseTrail() {
+            if (chaseInterval) {
+                clearInterval(chaseInterval);
+                chaseInterval = null;
+            }
+        }
+
+        // Show finale
+        function showFinale() {
+            // Update message with partner's name
+            finaleMessage.innerHTML = `
+                <strong>${PARTNER_NAME}</strong>, you've made me the luckiest person in the world!
+                <br><br>
+                Happy Valentine's Day! 💕
+            `;
+            
+            // Hide question, show finale
+            questionContainer.classList.add('hidden');
+            noBtn.style.display = 'none';
+            funnyMessageEl.classList.remove('visible');
+            stopChaseTrail();
+            chaseScene.style.display = 'none';
+
+            // Show photo if configured
+            const photoUrl = resolvePartnerPhoto();
+            if (photoUrl) {
+                finalePhotoContainer.classList.add('visible');
+                partnerPhoto.src = photoUrl;
+                partnerPhoto.onload = () => startPhotoHearts();
+                partnerPhoto.onerror = () => {
+                    finalePhotoContainer.classList.remove('visible');
+                };
+            } else {
+                finalePhotoContainer.classList.remove('visible');
+            }
+            
+            // Trigger explosion
+            createExplosion();
+            createSparkles();
+            
+            // Show finale after a brief delay
+            setTimeout(() => {
+                finaleContainer.classList.add('visible');
+            }, 500);
+        }
+
+        // Handle Yes button click
+        function handleYesClick() {
+            yesClicks++;
+            
+            // Show counter after first click
+            if (yesClicks === 1) {
+                clickCounter.classList.add('visible');
+            }
+            
+            // Update UI
+            updateHeartbeatSpeed();
+            growYesButton();
+            updateProgressHearts();
+            showYesMessage();
+            
+            // Update counter message
+            const remaining = REQUIRED_CLICKS - yesClicks;
+            if (remaining > 0) {
+                const messages = [
+                    "Keep going! 💕",
+                    "Almost there! 💗",
+                    "One more! 💖",
+                    "Yes! 💝"
+                ];
+                clickCounter.textContent = messages[yesClicks - 1] || `${remaining} more clicks! 💕`;
+            }
+            
+            // Check for finale
+            if (yesClicks >= REQUIRED_CLICKS) {
+                showFinale();
+            }
+        }
+
+        // Event Listeners
+        yesBtn.addEventListener('click', handleYesClick);
+        
+        // No button - mouse events
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('mouseover', moveNoButton);
+        
+        // No button - touch events (mobile)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        }, { passive: false });
+
+        // Handle window resize - keep No button in bounds
+        window.addEventListener('resize', () => {
+            const btnRect = noBtn.getBoundingClientRect();
+            const padding = 20;
+            
+            if (btnRect.right > window.innerWidth - padding) {
+                noBtn.style.left = (window.innerWidth - noBtn.offsetWidth - padding) + 'px';
+            }
+            if (btnRect.bottom > window.innerHeight - padding) {
+                noBtn.style.top = (window.innerHeight - noBtn.offsetHeight - padding) + 'px';
+            }
+        });
+
+        // Initialize
+        createFloatingHearts();
+        startChaseTrail();
+        
+        // Position No button initially
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = '50%';
+        noBtn.style.top = 'calc(50% + 100px)';
+        noBtn.style.transform = 'translateX(-50%)';
+    </script>
+</body>
+</html>
